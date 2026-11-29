@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Campus Feedback is a static college form that checks input and displays comments as plain text.">
+  <meta name="referrer" content="no-referrer">
+  <!--
+    Content-Security-Policy limits which scripts and styles this page may load.
+    It is defense in depth only. A meta tag is not a substitute for server-side
+    validation, output encoding on a real backend, or HTTPS response headers.
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+  <title>Campus Feedback</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#feedback-form">Skip to feedback form</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top">
+        <img src="assets/logo.svg" width="40" height="40" alt="">
+        <span class="brand-text">
+          <span class="brand-kicker">College portal</span>
+          <span class="brand-name">Campus Feedback</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Page">
+        <a href="#feedback-form">Submit feedback</a>
+        <a href="#how-it-works">How it works</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Student voice</p>
+        <h1>Share feedback that helps campus improve.</h1>
+        <p class="lede">
+          Tell the college what is working and what should change. This page checks every field
+          before it accepts a comment, then shows your words as text only.
+        </p>
+        <ul class="highlights">
+          <li>Required name, email, and feedback</li>
+          <li>Email format and length checks</li>
+          <li>Comments shown as plain text</li>
+        </ul>
+      </div>
+
+      <form id="feedback-form" class="form-card" action="#" method="post" novalidate>
+        <div class="form-heading">
+          <h2>Send feedback</h2>
+          <p>All fields are required. Extra spaces at the start or end are removed before checks run.</p>
+        </div>
+
+        <div class="field">
+          <label for="full-name">Full Name</label>
+          <input
+            id="full-name"
+            name="fullName"
+            type="text"
+            autocomplete="name"
+            inputmode="text"
+            aria-required="true"
+            aria-describedby="name-hint name-error"
+            placeholder="Alex Morgan">
+          <p id="name-hint" class="hint">Use 2 to 80 characters.</p>
+          <p id="name-error" class="error" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            inputmode="email"
+            aria-required="true"
+            aria-describedby="email-hint email-error"
+            placeholder="alex.morgan@college.edu">
+          <p id="email-hint" class="hint">Use a college or personal address, such as name@college.edu.</p>
+          <p id="email-error" class="error" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="feedback">Feedback</label>
+          <textarea
+            id="feedback"
+            name="feedback"
+            rows="6"
+            aria-required="true"
+            aria-describedby="feedback-hint feedback-count feedback-error"
+            placeholder="Describe the course, service, or campus experience you want to comment on."></textarea>
+          <div class="feedback-meta">
+            <p id="feedback-hint" class="hint">Use 10 to 500 characters.</p>
+            <p id="feedback-count" class="count" aria-live="polite">0 / 500</p>
+          </div>
+          <p id="feedback-error" class="error" role="alert"></p>
+        </div>
+
+        <button id="submit-feedback" class="submit" type="submit">Submit Feedback</button>
+        <p class="form-note">
+          This static page does not send your feedback to a server. Client-side checks can be bypassed
+          and do not replace validation on a trusted server.
+        </p>
+      </form>
+    </section>
+
+    <!--
+      Submitted values are written by js/script.js with textContent.
+      innerHTML is not used, so markup typed into the form cannot run as HTML or JavaScript.
+    -->
+    <section id="submission-result" class="result-wrap" hidden>
+      <div class="result-card" tabindex="-1">
+        <p class="eyebrow">Submission</p>
+        <h2 id="result-title">Feedback received</h2>
+        <p id="result-message" class="result-message" role="status"></p>
+        <dl class="result-list">
+          <div>
+            <dt>Full Name</dt>
+            <dd id="result-name"></dd>
+          </div>
+          <div>
+            <dt>Email Address</dt>
+            <dd id="result-email"></dd>
+          </div>
+          <div>
+            <dt>Feedback</dt>
+            <dd id="result-feedback"></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="steps">
+      <div class="section-heading">
+        <h2>How this page handles your comment</h2>
+        <p>The checks below run in your browser. They improve the form. They are not a complete security boundary.</p>
+      </div>
+      <div class="step-grid">
+        <article class="step-card">
+          <h3>1. Input is checked</h3>
+          <p>The name, email, and feedback are trimmed, then checked for required values, email format, and length.</p>
+        </article>
+        <article class="step-card">
+          <h3>2. Output stays text</h3>
+          <p>Accepted feedback is placed into the page as text. A script typed into the form is displayed, not executed.</p>
+        </article>
+        <article class="step-card">
+          <h3>3. Nothing is stored remotely</h3>
+          <p>Refreshing the page clears the confirmation. A production system would validate again on a server before saving.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Campus Feedback · Static demonstration for secure web hosting</p>
+    <p>No AWS credentials are stored in this website.</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
